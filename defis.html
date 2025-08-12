@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Camp Icebreaker Challenges</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa&display=swap');
+  body {
+    font-family: 'Comfortaa', cursive, Arial, sans-serif;
+    max-width: 720px;
+    margin: 1rem auto 3rem;
+    padding: 0 1rem;
+    background: linear-gradient(135deg, #c9e4f7 0%, #eaf6ff 100%);
+    color: #073763;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 4px #a2d2ff;
+    animation: fadeIn 1s ease forwards;
+  }
+  #login-section, #main-section {
+    background: white;
+    padding: 1.5rem 2rem 2.5rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0,70,140,0.15);
+    animation: fadeIn 0.8s ease forwards;
+  }
+  select, button {
+    font-size: 1.1rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 14px;
+    border: 2px solid #6ba1ff;
+    color: #073763;
+    background: #d2e4ff;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.15s ease;
+    margin-top: 0.6rem;
+    min-width: 180px;
+    display: inline-block;
+  }
+  select {
+    max-width: 100%;
+  }
+  select:hover, button:hover:not(:disabled) {
+    background-color: #6ba1ff;
+    color: white;
+    transform: scale(1.05);
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  #logged-user {
+    font-weight: 600;
+    margin-bottom: 1.4rem;
+    color: #004080;
+  }
+  #logout-btn {
+    background: #e4572e;
+    color: white;
+    border: none;
+    padding: 0.4rem 1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-left: 1rem;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.15s ease;
+  }
+  #logout-btn:hover {
+    background: #cf3e1d;
+    transform: scale(1.05);
+  }
+  h2 {
+    color: #2a5d9f;
+    margin-top: 2.4rem;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 2px #a2d2ff;
+    animation: fadeIn 0.6s ease forwards;
+  }
+  .challenge {
+    background: #d6e9ff;
+    margin: 1rem 0;
+    padding: 1.3rem 1.6rem;
+    border-radius: 18px;
+    box-shadow: 0 3px 10px rgba(30,70,140,0.12);
+    position: relative;
+    transition: box-shadow 0.3s, transform 0.25s ease;
+    animation: fadeIn 0.7s ease forwards;
+  }
+  .challenge:hover {
+    box-shadow: 0 8px 22px rgba(30,70,140,0.22);
+    transform: translateY(-4px);
+  }
+  .challenge.level1 { border-left: 8px solid #4895ef; }
+  .challenge.level2 { border-left: 8px solid #2563eb; }
+  .challenge.level3 { border-left: 8px solid #1e40af; }
+  .challenge p {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.1rem;
+  }
+  .challenge button.success-btn {
+    background: #4caf50;
+    border: none;
+    color: white;
+    font-weight: 600;
+    border-radius: 14px;
+    padding: 0.5rem 1.3rem;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #3a8a39;
+    transition: background-color 0.3s, transform 0.2s ease;
+  }
+  .challenge button.success-btn:hover {
+    background: #3a8a39;
+    transform: scale(1.07);
+  }
+  .challenge .status {
+    font-weight: 700;
+    color: #045d20;
+    position: absolute;
+    right: 22px;
+    top: 18px;
+    user-select: none;
+    font-size: 0.9rem;
+  }
+  #challenges-to-do .challenge.en-attente {
+    background: #fff4e5;
+    border-left-color: #ffbb33;
+  }
+  #challenges-to-do .challenge.validé {
+    background: #d0f0d0;
+    border-left-color: #44aa44;
+    color: #276627;
+  }
+  label {
+    cursor: pointer;
+    display: block;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+  }
+  label:hover {
+    background-color: #d2e4ff;
+  }
+  #validation-user-select {
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    border: 2px solid #6ba1ff;
+    padding: 0.5rem 0.7rem;
+    transition: border-color 0.3s ease;
+  }
+  #validation-user-select:focus {
+    outline: none;
+    border-color: #2563eb;
+  }
+  #challenges-to-validate .challenge {
+    background: #f1faff;
+    border-left-color: #1e40af !important;
+  }
+  #challenges-to-validate label {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  #save-validation-btn {
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    font-size: 1.15rem;
+    border-radius: 16px;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    body {
+      margin: 0.5rem auto 2rem;
+      padding: 0 0.7rem;
+    }
+    #login-section, #main-section {
+      padding: 1.5rem 1.2rem 2rem;
+      border-radius: 14px;
+    }
+    select, button {
+      font-size: 1rem;
+      min-width: auto;
+      width: 100%;
+      margin-top: 0.8rem;
+    }
+    #logout-btn {
+      margin-left: 0;
+      margin-top: 0.8rem;
+      width: 100%;
+    }
+    #logged-user {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    h2 {
+      font-size: 1.3rem;
+    }
+    .challenge p {
+      font-size: 1rem;
+    }
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(12px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+</style>
+</head>
+<body>
+
+<h1>Camp Icebreaker Challenges</h1>
+
+<section id="login-section">
+  <p><strong>Choisis ton nom :</strong></p>
+  <select id="user-select" aria-label="Choisir son nom"></select>
+  <br/>
+  <button id="login-btn" aria-label="Se connecter">Me connecter</button>
+</section>
+
+<section id="main-section" class="hidden" aria-live="polite">
+  <div id="logged-user">
+    Connecté en tant que <span id="current-user-name" aria-atomic="true"></span>
+    <button id="logout-btn" title="Se déconnecter" aria-label="Se déconnecter">Déconnexion</button>
+  </div>
+
+  <section id="challenge-section">
+    <h2>Défis proposés</h2>
+    <div id="challenges-to-do" aria-live="polite" aria-relevant="additions removals"></div>
+  </section>
+
+  <section id="validation-section">
+    <h2>Valider les défis d’un autre campeur</h2>
+    <p>Choisis la personne dont tu valides les défis :</p>
+    <select id="validation-user-select" aria-label="Choisir campeur à valider"></select>
+    <div id="challenges-to-validate"></div>
+    <button id="save-validation-btn" disabled>Valider les défis cochés</button>
+  </section>
+</section>
+
+<script>
+  // Variables & données (identiques à la version précédente)
+  const campers = ["Gabriel","Léo","Raphaël","Maël","Louis","Noah","Jules","Arthur","Adam","Sacha","Isaac","Paul","Nathan","Côme","Malo","Elio","Aziel","Maëlan","Edern","Gaspard",
+                   "Louise","Jade","Ambre","Emma","Rose","Alice","Anna","Inaya","Léna","Juliette","Luna","Léonie","Zoé","Chloé","Nina","Sofia","Léa","Charlotte","Romane","Victoria"];
+
+  const challenges = [
+    {id: 'defi1', text: 'Apporte à quelqu’un un objet inutile en disant : “Je pense que ça peut te servir.”', level:1},
+    {id: 'defi2', text: 'Fais un compliment original à une personne que tu connais peu.', level:1},
+    {id: 'defi3', text: 'Raconte une blague courte à quelqu’un que tu ne connais pas bien.', level:1},
+    {id: 'defi4', text: 'Invite quelqu’un à chanter un chant ensemble.', level:2},
+    {id: 'defi5', text: 'Demande à une personne de te raconter une histoire drôle.', level:1},
+    {id: 'defi6', text: 'Fais un selfie avec un nouveau camarade.', level:2},
+    {id: 'defi7', text: 'Propose à quelqu’un de prier avec toi.', level:3},
+    {id: 'defi8', text: 'Offre un petit cadeau fait main à une personne.', level:3},
+    {id: 'defi9', text: 'Fais un dessin drôle sur un bout de papier et offre-le.', level:1},
+    {id: 'defi10', text: 'Chante un refrain à voix haute avec quelqu’un.', level:2},
+  ];
+
+  // Storage keys & data
+  const STORAGE_KEY = 'camp_challenges_data';
+  const STORAGE_USER = 'camp_logged_user';
+
+  let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  let currentUser = null;
+
+  // Elements
+  const userSelect = document.getElementById('user-select');
+  const loginBtn = document.getElementById('login-btn');
+  const loginSection = document.getElementById('login-section');
+  const mainSection = document.getElementById('main-section');
+  const currentUserNameSpan = document.getElementById('current-user-name');
+  const logoutBtn = document.getElementById('logout-btn');
+  const challengesToDoDiv = document.getElementById('challenges-to-do');
+  const validationUserSelect = document.getElementById('validation-user-select');
+  const challengesToValidateDiv = document.getElementById('challenges-to-validate');
+  const saveValidationBtn = document.getElementById('save-validation-btn');
+
+  // Utilitaires
+  function saveData(d){ localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+  function getLoggedUserFromStorage(){ return localStorage.getItem(STORAGE_USER); }
+  function setLoggedUserToStorage(user){ localStorage.setItem(STORAGE_USER, user); }
+  function clearLoggedUserFromStorage(){ localStorage.removeItem(STORAGE_USER); }
+
+  // Remplit les selects utilisateurs
+  function populateUserSelects(){
+    userSelect.innerHTML = '<option value="" disabled selected>-- Choisir ton nom --</option>';
+    campers.forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      userSelect.appendChild(opt);
+    });
+    fillValidationUserSelect();
+  }
+
+  // Deux défis aléatoires non faits ni en attente
+  function TwoRandomChallenges(userData){
+    const doneIds = userData.done?.map(d=>d.challengeId) || [];
+    const pendingIds = userData.pending?.map(p=>p.challengeId) || [];
+    const excluded = [...doneIds, ...pendingIds];
+    const available = challenges.filter(c => !excluded.includes(c.id));
+    if(available.length === 0) return [];
+    // Shuffle
+    for(let i=available.length-1; i>0; i--){
+      const j = Math.floor(Math.random()*(i+1));
+      [available[i],available[j]] = [available[j],available[i]];
+    }
+    return available.slice(0,2);
+  }
+
+  // Affiche les défis proposés (2)
+  function showChallengesToDo(){
+    const userData = data[currentUser] || {done: [], pending: []};
+    const toDoChallenges = TwoRandomChallenges(userData);
+    challengesToDoDiv.innerHTML = '';
+    if(toDoChallenges.length === 0){
+      challengesToDoDiv.innerHTML = '<p>Tous tes défis ont été proposés. Bravo !</p>';
+      return;
+    }
+    toDoChallenges.forEach(ch => {
+      const div = document.createElement('div');
+      div.className = 'challenge level' + ch.level;
+      const p = document.createElement('p');
+      p.textContent = ch.text;
+      div.appendChild(p);
+      const btn = document.createElement('button');
+      btn.textContent = "J’ai réussi ce défi";
+      btn.className = 'success-btn';
+      btn.onclick = () => markChallengePending(ch.id);
+      div.appendChild(btn);
+      challengesToDoDiv.appendChild(div);
+    });
+
+    // Afficher aussi les défis en attente et validés
+    showUserChallenges();
+  }
+
+  // Affiche défis en attente et validés pour le joueur
+  function showUserChallenges(){
+    const userData = data[currentUser] || {done: [], pending: []};
+    // On affiche après les 2 nouveaux défis, les défis en attente
+    userData.pending?.forEach(p => {
+      const ch = challenges.find(c=>c.id===p.challengeId);
+      if(!ch) return;
+      const div = document.createElement('div');
+      div.className = 'challenge en-attente level' + ch.level;
+      div.innerHTML = `<p>${ch.text}</p><span class="status">En attente de validation</span>`;
+      challengesToDoDiv.appendChild(div);
+    });
+    userData.done?.forEach(d => {
+      const ch = challenges.find(c=>c.id===d.challengeId);
+      if(!ch) return;
+      const div = document.createElement('div');
+      div.className = 'challenge validé level' + ch.level;
+      div.innerHTML = `<p>${ch.text}</p><span class="status">Validé ✔️</span>`;
+      challengesToDoDiv.appendChild(div);
+    });
+  }
+
+  // Marque un défi en "en attente de validation" par ce joueur
+  function markChallengePending(challengeId){
+    if(!data[currentUser]) data[currentUser] = {done: [], pending: []};
+    // Ne pas ajouter plusieurs fois
+    if(data[currentUser].pending.find(p=>p.challengeId === challengeId)) return alert("Défi déjà en attente.");
+    // Ne pas ajouter si déjà validé
+    if(data[currentUser].done.find(d=>d.challengeId === challengeId)) return alert("Défi déjà validé.");
+
+    data[currentUser].pending.push({challengeId, requestedAt: Date.now()});
+    saveData(data);
+    showChallengesToDo();
+    alert("Ton défi est en attente de validation par un autre campeur !");
+  }
+
+  // Remplit la liste pour valider défis d’un autre joueur (exclut soi-même)
+  function fillValidationUserSelect(){
+    validationUserSelect.innerHTML = '';
+    campers.filter(name => name !== currentUser).forEach(name => {
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      validationUserSelect.appendChild(opt);
+    });
+  }
+
+  // Affiche les défis en attente de validation pour la personne choisie
+  function showChallengesToValidate(){
+    const targetUser = validationUserSelect.value;
+    challengesToValidateDiv.innerHTML = '';
+    if(!targetUser || !data[targetUser]) {
+      challengesToValidateDiv.innerHTML = '<p>Cette personne n’a pas de défis en attente.</p>';
+      saveValidationBtn.disabled = true;
+      return;
+    }
+    const pending = data[targetUser].pending || [];
+    if(pending.length === 0) {
+      challengesToValidateDiv.innerHTML = '<p>Cette personne n’a pas de défis en attente.</p>';
+      saveValidationBtn.disabled = true;
+      return;
+    }
+    pending.forEach(p => {
+      const ch = challenges.find(c=>c.id===p.challengeId);
+      if(!ch) return;
+      const label = document.createElement('label');
+      label.style.display = 'block';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.value = ch.id;
+      checkbox.name = 'validate-challenge';
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(' ' + ch.text));
+      challengesToValidateDiv.appendChild(label);
+    });
+    saveValidationBtn.disabled = false;
+  }
+
+  // Valide les défis cochés
+  function saveValidations(){
+    const targetUser = validationUserSelect.value;
+    if(!targetUser || !data[targetUser]) return;
+
+    const checkboxes = document.querySelectorAll('#challenges-to-validate input[name="validate-challenge"]:checked');
+    if(checkboxes.length === 0) {
+      alert("Sélectionne au moins un défi à valider.");
+      return;
+    }
+
+    checkboxes.forEach(box => {
+      const chId = box.value;
+
+      // Retirer des pending
+      data[targetUser].pending = data[targetUser].pending.filter(p => p.challengeId !== chId);
+
+      // Ajouter à done si pas déjà fait
+      if(!data[targetUser].done.find(d=>d.challengeId === chId)){
+        data[targetUser].done.push({challengeId: chId, validatedBy: currentUser, validatedAt: Date.now()});
+      }
+    });
+    saveData(data);
+    alert("Défis validés !");
+    showChallengesToValidate();
+    showChallengesToDo();
+  }
+
+  // Gérer connexion / déconnexion
+  function login(){
+    const chosenUser = userSelect.value;
+    if(!chosenUser) return alert("Choisis un nom.");
+    // Empêcher qu'un user soit connecté sur 2 noms différents (par stockage local)
+    const logged = getLoggedUserFromStorage();
+    if(logged && logged !== chosenUser) {
+      alert(`Tu es déjà connecté en tant que ${logged}. Déconnecte-toi d'abord.`);
+      return;
+    }
+    currentUser = chosenUser;
+    setLoggedUserToStorage(currentUser);
+    loginSection.classList.add('hidden');
+    mainSection.classList.remove('hidden');
+    currentUserNameSpan.textContent = currentUser;
+    fillValidationUserSelect();
+    showChallengesToDo();
+  }
+  function logout(){
+    clearLoggedUserFromStorage();
+    currentUser = null;
+    loginSection.classList.remove('hidden');
+    mainSection.classList.add('hidden');
+  }
+
+  // Events
+  loginBtn.addEventListener('click', login);
+  logoutBtn.addEventListener('click', logout);
+  validationUserSelect.addEventListener('change', showChallengesToValidate);
+  saveValidationBtn.addEventListener('click', saveValidations);
+
+  // Initialisation
+  populateUserSelects();
+
+  // Si déjà connecté (localStorage)
+  const savedUser = getLoggedUserFromStorage();
+  if(savedUser && campers.includes(savedUser)){
+    currentUser = savedUser;
+    loginSection.classList.add('hidden');
+    mainSection.classList.remove('hidden');
+    currentUserNameSpan.textContent = currentUser;
+    fillValidationUserSelect();
+    showChallengesToDo();
+  }
+</script>
+</body>
+</html>

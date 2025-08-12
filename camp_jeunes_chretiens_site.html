@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camp Jeunes Chrétiens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Comfortaa', cursive, Arial, sans-serif;
+    max-width: 800px;
+    margin: 1rem auto 4rem;
+    padding: 0 0.3rem;
+    background: linear-gradient(135deg, #c9e4f7 0%, #eaf6ff 100%);
+    color: #073763;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+     
+      color: #333;
+    }
+    header {
+      background: linear-gradient(135deg, #7aa4da, #0461da);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      border-radius: 12px;
+      
+    }
+    header img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 0.2em;
+    }
+    header p {
+      font-size: 1.1em;
+    }
+    nav {
+      background: #4695fc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 5px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .cta-button {
+      background-color: #e100ff;
+      color: white;
+      padding: 15px 200px;
+      border: none;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 30px;
+    }
+    .activities, .team, .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 250px;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+      font-size: 0.9em;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    footer {
+      background: #2f80ed;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2em;
+      }
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+      th, td {
+        font-size: 0.8em;
+        padding: 8px;
+      }
+      
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Canajegg 2025</h1>
+  <p>Elargis ta vision et saisis ta destiné!</p>
+  <img src="https://source.unsplash.com/1200x400/?youth,summer,christian" alt="Ambiance du camp">
+</header>
+
+<nav>
+  <a href="#apropos">À propos</a>
+  <a href="#activites">Activités</a>
+  <a href="#infos">Infos pratiques</a>
+  <a href="#programme">Programme</a>
+  <a href="#equipe">Équipe</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="apropos">
+  <h2>À propos du camp</h2>
+  <p>Le Camp Jeunes Chrétiens, c’est une semaine de partage, d’amitié, de fun et de foi ! Viens rencontrer d'autres jeunes et vivre des moments forts avec Dieu dans un cadre naturel magnifique.</p>
+  <img src="point d'interrogation.png" alt="Jeunes unis au camp">
+</section>
+
+<section id="activites">
+  <h2>Activités</h2>
+  <div class="activities">
+    <div class="card">
+      <img src="🎵 Louange et temps spirituels.jpeg" alt="Louange">
+      🎵 Louange et temps spirituels
+      
+    </div>
+    <div class="card">
+      <img src="defis.jpeg" alt="Jeux">
+      🎯 Jeux en équipe et défis fun
+    </div>
+    <div class="card">
+      <img src="Feu de camp 🔥 Veillées autour du feu.jpeg" alt="Feu de camp">
+      🔥 Veillées autour du feu
+    </div>
+    <div class="card">
+      <img src="sport.jpeg">
+      🏐 Tournois sportifs
+    </div>
+    <div class="card">
+      <img src="anonnyme.png">
+      🎨 Ateliers créatifs
+    </div>
+  </div>
+</section>
+
+<section id="infos">
+  <h2>Infos pratiques</h2>
+  <img src="point d'interrogation.png">
+  <p><strong>Dates :</strong> du 15 au 22 août 2025<br>
+     <strong>Lieu :</strong> Domaine de la Source, Lozère<br>
+     <strong>Tarif :</strong> 150€ (tout compris)</p>
+</section>
+
+<section id="programme">
+  <h2>Programme de la semaine</h2>
+  <p>Voici un aperçu du programme type de la semaine. Modifiable selon les besoins :</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Jour</th>
+        <th>Matin</th>
+        <th>Après-midi</th>
+        <th>Soir</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Jour 1</td>
+        <td>Accueil & installation</td>
+        <td>Jeux d'intégration</td>
+        <td>Veillée louange</td>
+      </tr>
+      <tr>
+        <td>Jour 2</td>
+        <td>Temps spi + ateliers</td>
+        <td>Tournoi sportif</td>
+        <td>Veillée témoignages</td>
+      </tr>
+      <tr>
+        <td>Jour 3</td>
+        <td>Louange + enseignement</td>
+        <td>Jeux en équipe</td>
+        <td>Film chrétien</td>
+      </tr>
+      <tr>
+        <td>Jour 4</td>
+        <td>Balade nature</td>
+        <td>Ateliers créatifs</td>
+        <td>Soirée libre</td>
+      </tr>
+      <tr>
+        <td>Jour 5</td>
+        <td>Temps spi + partages</td>
+        <td>Jeux d'eau</td>
+        <td>Soirée louange</td>
+      </tr>
+      <tr>
+        <td>Jour 6</td>
+        <td>Préparation spectacle</td>
+        <td>Activité surprise</td>
+        <td>Veillée feu de camp</td>
+      </tr>
+      <tr>
+        <td>Jour 7</td>
+        <td>Temps de clôture</td>
+        <td>Départ</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="equipe">
+  <h2>Notre équipe</h2>
+  <div class="team">
+    <div class="card">
+      <img src="anonnyme.png" alt="Sarah">
+      👩 Ennice – Responsable fun<br><em>“Toujours souriante !”</em>
+    </div>
+    <div class="card">
+      <img src="anonnyme.png" alt="Mathieu">
+      🧑 Mathieu – Louange & tech<br><em>“Guitare + Jésus = ❤️”</em>
+    </div>
+    <div class="card">
+      <img src="anonnyme.png" alt="Léa">
+      🧑 Stelio – Sport & défis<br><em>“Prépare-toi à transpirer !”</em>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <h2>Galerie</h2>
+  <div class="gallery">
+    <div class="card">
+      <img src="point d'interrogation.png" alt="Photo 1">
+      📸 Ambiance du groupe
+    </div>
+    <div class="card">
+      <img src="point d'interrogation.png" alt="Photo 2">
+      📸 Moments en pleine nature
+    </div>
+    <div class="card">
+      <img src="point d'interrogation.png" alt="Photo 3">
+      📸 Sourires et joie
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <img src="anonnyme.png" alt="Contact">
+  <p>📧 campjeunes@exemple.com<br>
+     📱 Instagram : @campjeuneschretiens</p>
+
+  <a class="cta-button" href="defis.html">🎮 Defis </a>
+</section>
+
+<footer>
+  <p>&copy; 2025 Camp Jeunes Chrétiens – Tous droits réservés</p>
+</footer>
+
+</body>
+</html>
